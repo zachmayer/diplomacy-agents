@@ -52,7 +52,7 @@ Uses [diplomacy](https://github.com/diplomacy/diplomacy) python package for the 
    • Plain strings are for human-readable text.  
    • For tokens, use the enums in `diplomacy_agents/enums.py` (e.g., `Power`).
 
-3. **Runtime-validated I/O.**  
+3. **Explicit parameter types.**  
    • All function parameters are explicitly typed — never use bare `*args` or `**kwargs`.
 
 4. **Full static safety.**  
@@ -73,7 +73,7 @@ _Before every commit, run `make all` locally._
 
 ### 1 · Workflow
 
-- Primary entry point: `make all` runs formatting, linting, type-checking, and tests. CI enforces same.
+- Primary entry point: `make all` runs formatting, linting, type-checking, and tests. CI runs `make check-ci`.
 - One-off script: `uv run script.py` (never `python …`).
 
 ### 2 · Code & File Structure
