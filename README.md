@@ -6,7 +6,7 @@ Pydantic AI Agents playing Diplomacy
 
 - Add color:power:model key to map
 - Run a big experiment set
-- Analyze reuslts in R
+- Analyze results in R
 - Update Readme
 
 ## Dev quick-start
@@ -50,10 +50,9 @@ Uses [diplomacy](https://github.com/diplomacy/diplomacy) python package for the 
 
 2. **No raw `str` in public APIs.**  
    • Plain strings are for human-readable text.  
-   • For tokens, use explicit type aliases from `diplomacy_agents/types.py` (e.g., `Phase`) or `Literal` types from `diplomacy_agents/literals.py` (e.g., `Power`).
+   • For tokens, use the enums in `diplomacy_agents/enums.py` (e.g., `Power`).
 
-3. **Runtime-validated I/O.**  
-   • All data structures are defined as Pydantic models in `diplomacy_agents/models.py` to ensure data is valid at module boundaries.  
+3. **Explicit parameter types.**  
    • All function parameters are explicitly typed — never use bare `*args` or `**kwargs`.
 
 4. **Full static safety.**  
@@ -68,20 +67,18 @@ Uses [diplomacy](https://github.com/diplomacy/diplomacy) python package for the 
      version checks, *try/except* branches, or alternate code paths for "other" versions.  
    • If an API changes, update the project; do **not** add fallbacks or shims.
 
-_Before every commit, run `make check-all` locally._
+_Before every commit, run `make all` locally._
 
 ## 🐍 Coding guide for agents and humans
 
 ### 1 · Workflow
 
-- Primary entry point: `make check-all` runs formatting, linting, type-checking, and tests. CI enforces same.
+- Primary entry point: `make all` runs formatting, linting, type-checking, and tests. CI runs `make check-ci`.
 - One-off script: `uv run script.py` (never `python …`).
 
 ### 2 · Code & File Structure
 
-- `diplomacy_agents/models.py`: Contains all Pydantic data models.
-- `diplomacy_agents/types.py`: Contains all semantic type aliases (e.g., `type Order = str`).
-- `diplomacy_agents/literals.py`: Contains all `typing.Literal` definitions for constrained value sets.
+- `diplomacy_agents/enums.py`: Contains the enums for powers, locations, units, phases and order results.
 - Imports: All imports must be absolute and placed at the top of the file.
 - Names: Use `snake_case` for variables and functions. Export public symbols via `__all__`.
 - Simplicity: Keep code linear and obvious. Avoid clever one-liners or unnecessary branching. Use keyword-only arguments for clarity.
